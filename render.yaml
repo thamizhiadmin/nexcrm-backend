@@ -1,0 +1,26 @@
+# render.yaml
+# ─────────────────────────────────────────────────────────────
+#  Render.com - Free backend hosting config
+#  Push this file to GitHub and connect your repo on render.com
+# ─────────────────────────────────────────────────────────────
+services:
+  - type: web
+    name: nexcrm-api
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: JWT_SECRET
+        sync: false          # ← Set this manually in Render dashboard
+      - key: SUPABASE_URL
+        sync: false          # ← Set this manually in Render dashboard
+      - key: SUPABASE_SERVICE_KEY
+        sync: false          # ← Set this manually in Render dashboard
+      - key: CLIENT_URL
+        sync: false          # ← Your Vercel frontend URL
